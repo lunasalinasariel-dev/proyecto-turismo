@@ -1,0 +1,446 @@
+/* ==========================================
+   1. CONFIGURACIÓN GENERAL Y PALETA DE COLORES ULTRA LLAMATIVOS
+   ========================================== */
+:root {
+    /* Fondos Globales de Alto Impacto */
+    --fondo-oscuro-profundo: #030712;
+    --fondo-intermedio: #0b1528;
+    
+    /* Colores Eléctricos y Magnéticos por Sección */
+    --cyber-azul: #00f5d4;        /* Turquesa / Menta Radiactivo */
+    --cyber-morado: #7209b7;      /* Violeta Eléctrico Deep */
+    --cyber-rosa: #ff007f;        /* Rosa Neón / Fucsia Láser */
+    --cyber-amarillo: #fee440;    /* Amarillo Voltio Ultra Llamativo */
+    --cyber-naranja: #ff5400;     /* Naranja Fuego */
+    
+    --fuente-premium: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--fuente-premium);
+    background-color: var(--fondo-oscuro-profundo);
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(114, 9, 183, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(255, 0, 127, 0.1) 0px, transparent 50%);
+    color: #ffffff;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   2. ENCABEZADO (EFECTO AURORA)
+   ========================================== */
+header {
+    background: linear-gradient(180deg, #020205 0%, var(--fondo-intermedio) 100%);
+    text-align: center;
+    padding: 7rem 1.5rem;
+    position: relative;
+    border-bottom: 2px solid rgba(255, 0, 127, 0.2);
+}
+
+header h1 {
+    font-size: 3.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 1.2rem;
+    /* Degradado de colores llamativos cruzando el título */
+    background: linear-gradient(45deg, var(--cyber-azul), var(--cyber-rosa), var(--cyber-amarillo), var(--cyber-azul));
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: olaDeColor 8s ease infinite;
+    filter: drop-shadow(0px 0px 20px rgba(0, 245, 212, 0.5));
+}
+
+header p {
+    font-size: 1.35rem;
+    font-weight: 500;
+    max-width: 800px;
+    margin: 0 auto;
+    color: #e2e8f0;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+@keyframes olaDeColor {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ==========================================
+   3. MENÚ DE NAVEGACIÓN (BOTONES NEÓN INTERACTIVOS)
+   ========================================== */
+.menu {
+    background-color: rgba(3, 7, 18, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.menu ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.2rem 1rem;
+}
+
+.menu li { perspective: 500px; }
+
+.menu li a {
+    display: block;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.8rem 1.8rem;
+    font-weight: 900;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 12px;
+    background: #111827;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 5px 0 #000000, 0 10px 20px rgba(0, 0, 0, 0.6);
+    transform: rotateX(12deg);
+    transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Hover de los botones con sus colores llamativos individuales */
+.menu li a.nav-inicio:hover {
+    background: var(--cyber-azul);
+    color: #000000;
+    box-shadow: 0 8px 0 #00bfa5, 0 0 25px var(--cyber-azul);
+    transform: rotateX(4deg) translateY(-4px);
+}
+.menu li a.nav-destinos:hover {
+    background: var(--cyber-morado);
+    color: #ffffff;
+    box-shadow: 0 8px 0 #4a0072, 0 0 25px var(--cyber-morado);
+    transform: rotateX(4deg) translateY(-4px);
+}
+.menu li a.nav-ofertas:hover {
+    background: var(--cyber-amarillo);
+    color: #000000;
+    box-shadow: 0 8px 0 #c7b200, 0 0 25px var(--cyber-amarillo);
+    transform: rotateX(4deg) translateY(-4px);
+}
+.menu li a.nav-experiencias:hover {
+    background: var(--cyber-naranja);
+    color: #ffffff;
+    box-shadow: 0 8px 0 #cc4400, 0 0 25px var(--cyber-naranja);
+    transform: rotateX(4deg) translateY(-4px);
+}
+.menu li a.nav-opinion:hover {
+    background: var(--cyber-rosa);
+    color: #ffffff;
+    box-shadow: 0 8px 0 #b30059, 0 0 25px var(--cyber-rosa);
+    transform: rotateX(4deg) translateY(-4px);
+}
+
+.menu li a:active {
+    transform: rotateX(0deg) translateY(5px);
+    box-shadow: 0 0px 0 transparent, 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================
+   4. APARTADOS (CADA SECCIÓN CON FONDO Y PERSONALIDAD ÚNICA)
+   ========================================== */
+main {
+    max-width: 1000px;
+    margin: 4rem auto;
+    padding: 0 1.5rem;
+}
+
+section {
+    padding: 4rem 3.5rem;
+    margin-bottom: 4.5rem;
+    border-radius: 32px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.2), box-shadow 0.4s ease;
+}
+
+section:hover {
+    transform: translateY(-5px) scale(1.01);
+}
+
+/* Títulos llamativos dentro de las secciones */
+h2 {
+    font-size: 2.6rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+section p {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: #f1f5f9;
+    margin-bottom: 2rem;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* --- COLORES Y FONDOS EXCLUSIVOS POR APARTADO --- */
+
+/* APARTADO 1: INICIO (Fondo Espacial Turquesa) */
+#inicio {
+    background: linear-gradient(135deg, #041a1a 0%, #083335 100%);
+    border: 2px solid var(--cyber-azul);
+    box-shadow: 0 0 30px rgba(0, 245, 212, 0.1);
+}
+#inicio h2 { color: var(--cyber-azul); }
+
+/* APARTADO 2: DESTINOS (Fondo Eléctrico Violeta) */
+#destinos {
+    background: linear-gradient(135deg, #140526 0%, #2a0845 100%);
+    border: 2px solid var(--cyber-morado);
+    box-shadow: 0 0 30px rgba(114, 9, 183, 0.15);
+}
+#destinos h2 { color: #b5179e; text-shadow: 0 0 15px var(--cyber-morado); }
+
+/* APARTADO 3: OFERTAS (Fondo Fuego Radiactivo) */
+#ofertas {
+    background: linear-gradient(135deg, #240b00 0%, #4a1500 100%);
+    border: 2px solid var(--cyber-naranja);
+    box-shadow: 0 0 30px rgba(255, 84, 0, 0.15);
+}
+#ofertas h2 { color: var(--cyber-amarillo); }
+
+/* APARTADO 4: EXPERIENCIAS (Fondo Menta Profundo) */
+#experiencias {
+    background: linear-gradient(135deg, #021f1b 0%, #073d35 100%);
+    border: 2px solid #00f5d4;
+    box-shadow: 0 0 30px rgba(0, 245, 212, 0.15);
+}
+#experiencias h2 { color: #00f5d4; }
+
+/* APARTADO 5: OPINIÓN (Fondo Cyber-Rosa Impactante) */
+#opinion {
+    background: linear-gradient(135deg, #240012 0%, #4a0025 100%);
+    border: 2px solid var(--cyber-rosa);
+    box-shadow: 0 0 35px rgba(255, 0, 127, 0.2);
+}
+#opinion h2 { color: var(--cyber-rosa); text-shadow: 0 0 10px rgba(255, 0, 127, 0.4); }
+
+
+/* ==========================================
+   5. TARJETAS DE IMÁGENES INTERACTIVAS 3D
+   ========================================== */
+figure {
+    margin: 2.5rem auto;
+    max-width: 90%;
+    background: #0d1527;
+    padding: 1.2rem;
+    border-radius: 24px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    transform-style: preserve-3d;
+    transform: perspective(1000px) rotateX(6deg) rotateY(-6deg);
+    box-shadow: -15px 20px 35px rgba(0, 0, 0, 0.7);
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
+}
+
+figure img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    display: block;
+    transform: translateZ(30px);
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+figure:hover {
+    transform: perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1.04);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+figure:hover img {
+    transform: translateZ(50px);
+    filter: brightness(1.15) contrast(1.05);
+}
+
+figcaption {
+    margin-top: 1.2rem;
+    font-size: 1rem;
+    color: #cbd5e1;
+    font-style: italic;
+    font-weight: 500;
+    text-align: center;
+    transform: translateZ(40px);
+}
+
+/* ==========================================
+   6. GRID Y ARTÍCULOS DE OFERTAS (ORO LÍQUIDO)
+   ========================================== */
+.grid-ofertas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.oferta-item {
+    background: #111827;
+    border: 2px solid var(--cyber-amarillo);
+    padding: 2.5rem;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.oferta-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--cyber-amarillo);
+    color: #000000;
+    font-size: 0.75rem;
+    font-weight: 900;
+    padding: 6px 14px;
+    border-radius: 50px;
+    box-shadow: 0 0 15px var(--cyber-amarillo);
+}
+
+.oferta-item h3 {
+    font-size: 1.6rem;
+    color: var(--cyber-amarillo);
+    margin-bottom: 0.5rem;
+}
+
+/* ==========================================
+   7. FORMULARIO CON CAJA DE TEXTO HOLOGRÁFICA
+   ========================================== */
+.form-wrapper {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 2.5rem;
+    border-radius: 24px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.form-group { margin-bottom: 1.6rem; }
+
+label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+
+input[type="text"],
+input[type="email"],
+select {
+    width: 100%;
+    padding: 1.1rem;
+    border: 2px solid #374151;
+    border-radius: 14px;
+    font-size: 1rem;
+    color: #ffffff;
+    background-color: #111827;
+    transition: all 0.3s ease;
+}
+
+/* Área de opinión con fondo degradado tecnológico */
+textarea.textarea-premium {
+    width: 100%;
+    padding: 1.2rem;
+    border: 2px solid #374151;
+    border-radius: 16px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: #ffffff;
+    background: linear-gradient(135deg, #1f1224 0%, #0d0512 100%);
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.7);
+    transition: all 0.3s ease;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea.textarea-premium:focus {
+    outline: none;
+    border-color: var(--cyber-rosa);
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.4);
+    background-color: #000000;
+}
+
+/* Botón de Envío Eléctrico */
+.btn-submit {
+    background: linear-gradient(90deg, var(--cyber-rosa), #cc005f);
+    color: #ffffff;
+    border: none;
+    padding: 1.2rem 3.5rem;
+    font-size: 1.1rem;
+    font-weight: 900;
+    border-radius: 14px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 0 25px rgba(255, 0, 127, 0.5);
+    transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+    box-shadow: 0 0 35px var(--cyber-rosa);
+    transform: scale(1.03);
+}
+
+/* ==========================================
+   8. PIE DE PÁGINA (CÁPSULA CON FONDO DE ALTO IMPACTO)
+   ========================================== */
+footer {
+    background-color: #020205;
+    padding: 4.5rem 1.5rem;
+    margin-top: 6rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-top: 2px solid rgba(0, 245, 212, 0.2);
+}
+
+/* Cápsula interactiva para las letras */
+footer .footer-box {
+    background: linear-gradient(135deg, #140526 0%, #2a0845 100%);
+    padding: 1.2rem 3rem;
+    border-radius: 50px;
+    border: 2px solid var(--cyber-morado);
+    box-shadow: 0 0 20px rgba(114, 9, 183, 0.4);
+    transition: all 0.3s ease;
+}
+
+footer .footer-box p {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--cyber-azul); /* Letras menta sobre fondo morado */
+    margin: 0;
+    text-shadow: 0 0 8px rgba(0, 245, 212, 0.5);
+}
+
+footer .footer-box:hover {
+    transform: translateY(-4px) scale(1.05);
+    border-color: var(--cyber-azul);
+    box-shadow: 0 0 30px var(--cyber-azul);
+}
